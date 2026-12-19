@@ -1362,26 +1362,49 @@ body.loading { overflow: hidden; }
   </div>
 </section>
 
-<!-- REELS SECTION (c3d-reels 2026-12-19) — additive block: self-hosted reels, posters only until click, in-site player -->
+<!-- REELS SECTION v2 (c3d-reels 2026-12-19) — additive block: self-hosted reels sorted by Instagram views, posters only until click, in-site player -->
 <style>
 .c3d-reels-section{background:var(--black,#0e0e10);border-top:1px solid rgba(184,151,106,.15)}
-.c3d-reels-wrap{position:relative}
-.c3d-reels-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 10px}
+.c3d-reels-wrap{position:relative;overflow:hidden}
+.c3d-reels-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 2px 12px}
 .c3d-reels-track::-webkit-scrollbar{display:none}
-.c3d-reel-card{flex:0 0 auto;width:clamp(150px,42vw,214px);aspect-ratio:9/16;position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(184,151,106,.28);background:#141210;padding:0;margin:0;cursor:pointer;scroll-snap-align:start;font:inherit;color:#fff;text-align:start;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.c3d-reels-track.c3d-nudge{animation:c3dNudge 1.1s ease-in-out 1}
+@keyframes c3dNudge{0%,100%{transform:translateX(0)}45%{transform:translateX(var(--c3d-n,46px))}}
+.c3d-reel-card{flex:0 0 auto;width:214px;aspect-ratio:9/16;position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(184,151,106,.28);background:#141210;padding:0;margin:0;cursor:pointer;scroll-snap-align:start;font:inherit;color:#fff;text-align:start;transition:transform .35s ease,opacity .35s ease,border-color .25s ease,box-shadow .25s ease}
 .c3d-reel-card img{width:100%;height:100%;object-fit:cover;display:block}
-.c3d-reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,0) 46%,rgba(0,0,0,.28) 100%);pointer-events:none}
+.c3d-reel-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.c3d-reel-pv.c3d-on{opacity:1}
+.c3d-reel-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,0) 46%,rgba(0,0,0,.28) 100%);pointer-events:none}
 .c3d-reel-play{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid var(--gold,#B8976A);display:flex;align-items:center;justify-content:center;z-index:2;transition:transform .25s ease,background .25s ease}
 .c3d-reel-play svg{margin-left:3px}
+.c3d-reel-play::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold,#B8976A);opacity:0}
+.c3d-reel-card.is-active .c3d-reel-play::before,.c3d-reel-card:hover .c3d-reel-play::before{animation:c3dPulse 1.9s ease-out infinite}
+@keyframes c3dPulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.9);opacity:0}}
 .c3d-reel-dur{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:.72rem;line-height:1;padding:5px 8px;border-radius:20px;background:rgba(0,0,0,.6);color:#fff;direction:ltr}
+.c3d-reel-top{position:absolute;top:10px;inset-inline-end:10px;z-index:2;font-size:.68rem;font-weight:700;line-height:1;padding:5px 8px;border-radius:20px;background:var(--gold,#B8976A);color:#fff}
 .c3d-reel-title{position:absolute;bottom:12px;inset-inline:12px;z-index:2;font-size:.86rem;font-weight:700;line-height:1.5;color:#fff}
 .c3d-reel-card:hover,.c3d-reel-card:focus-visible{transform:translateY(-4px);border-color:var(--gold,#B8976A);box-shadow:0 12px 28px rgba(0,0,0,.45);outline:none}
 .c3d-reel-card:hover .c3d-reel-play{transform:scale(1.08);background:rgba(184,151,106,.85)}
-.c3d-reels-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--gold,#B8976A);background:rgba(14,14,16,.85);color:var(--gold,#B8976A);font-size:1.4rem;line-height:1;cursor:pointer;z-index:3;display:none;align-items:center;justify-content:center}
-.c3d-reels-nav.c3d-prev{right:-12px}.c3d-reels-nav.c3d-next{left:-12px}
+.c3d-reels-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--gold,#B8976A);background:rgba(14,14,16,.88);color:var(--gold,#B8976A);font-size:1.4rem;line-height:1;cursor:pointer;z-index:3;display:none;align-items:center;justify-content:center}
+.c3d-reels-nav.c3d-prev{right:6px}.c3d-reels-nav.c3d-next{left:6px}
 @media (hover:hover) and (min-width:901px){.c3d-reels-nav{display:flex}}
-.c3d-reels-hint{display:none;text-align:center;color:var(--text-muted,#cfc9bf);font-size:.8rem;margin-top:.4rem}
-@media (max-width:900px){.c3d-reels-hint{display:block}}
+.c3d-reels-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:.5rem;color:var(--text-muted,#cfc9bf);font-size:.84rem}
+.c3d-reels-hint{display:inline-flex;align-items:center;gap:8px}
+.c3d-sw{font-style:normal;color:var(--gold,#B8976A);font-size:1.15rem;line-height:1;display:inline-block;animation:c3dSwR 1.1s ease-in-out infinite alternate}
+.c3d-sw.c3d-sw2{animation-name:c3dSwL}
+@keyframes c3dSwR{from{transform:translateX(0)}to{transform:translateX(6px)}}
+@keyframes c3dSwL{from{transform:translateX(0)}to{transform:translateX(-6px)}}
+.c3d-swiped .c3d-sw{animation:none}
+.c3d-reels-count{display:none;direction:ltr;color:var(--gold,#B8976A);font-weight:700}
+.c3d-reels-bar{width:140px;max-width:50%;height:3px;margin:.7rem auto 0;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.c3d-reels-bar i{display:block;height:100%;width:100%;background:var(--gold,#B8976A);transform:scaleX(.08);transform-origin:right center;transition:transform .2s linear}
+@media (max-width:900px){
+.c3d-reels-track{padding-inline:calc(50% - min(31vw,150px))}
+.c3d-reel-card{width:min(62vw,300px);scroll-snap-align:center;transform:scale(.92);opacity:.6}
+.c3d-reel-card.is-active,.c3d-all .c3d-reel-card{transform:scale(1);opacity:1;border-color:var(--gold,#B8976A);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.c3d-reel-card:hover{transform:scale(.92)}.c3d-reel-card.is-active:hover{transform:scale(1)}
+.c3d-reels-count{display:inline}
+}
 .c3d-rp{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center}
 .c3d-rp.c3d-open{display:flex}
 .c3d-rp-stage{position:relative;height:100%;max-height:100dvh;aspect-ratio:9/16;max-width:100vw;background:#000;overflow:hidden}
@@ -1400,70 +1423,22 @@ body.loading { overflow: hidden; }
 .c3d-rp-wa{background:var(--gold,#B8976A);color:#fff;border:2px solid var(--gold,#B8976A)}
 .c3d-rp-call{background:rgba(0,0,0,.35);color:var(--gold,#B8976A);border:2px solid var(--gold,#B8976A)}
 .c3d-rp-count{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-size:.78rem;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px;direction:ltr}
-@media (prefers-reduced-motion:reduce){.c3d-reel-card,.c3d-reel-play{transition:none}}
+@media (prefers-reduced-motion:reduce){.c3d-reel-card,.c3d-reel-play{transition:none}.c3d-sw,.c3d-reels-track.c3d-nudge,.c3d-reel-card .c3d-reel-play::before{animation:none!important}}
 </style>
 <section class="c3d-reels-section section-padding" id="reels" aria-labelledby="c3d-reels-h">
   <div class="container">
     <div class="section-header lazy-reveal">
       <p class="section-tag" data-ar="ريلز المشاريع" data-en="Project Reels">ريلز المشاريع</p>
       <h2 id="c3d-reels-h" data-ar="مشاريعنا في ثوانٍ" data-en="Our Projects in Seconds">مشاريعنا في ثوانٍ</h2>
-      <p class="section-desc" data-ar="جولات قصيرة داخل تصميماتنا — اضغط على أي مشروع وشاهده هنا مباشرة" data-en="Short tours inside our designs — tap any project to watch it right here">جولات قصيرة داخل تصميماتنا — اضغط على أي مشروع وشاهده هنا مباشرة</p>
+      <p class="section-desc" data-ar="جولات قصيرة داخل تصميماتنا — اسحب يميناً أو يساراً، واضغط على أي مشروع لتشاهده هنا مباشرة" data-en="Short tours inside our designs — swipe left or right, and tap any project to watch it right here">جولات قصيرة داخل تصميماتنا — اسحب يميناً أو يساراً، واضغط على أي مشروع لتشاهده هنا مباشرة</p>
     </div>
     <div class="c3d-reels-wrap">
-      <div class="c3d-reels-track" id="c3dReelsTrack">
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/mynqn13w7mjnpx3xunt1" data-v="v1797705180" data-title-ar="فيلا كلاسيك: من الرندر إلى الواقع" data-title-en="Classic Villa: Render to Reality" aria-label="تشغيل الفيديو: فيلا كلاسيك: من الرندر إلى الواقع">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705180/creative3design/reels/mynqn13w7mjnpx3xunt1.jpg" alt="فيلا كلاسيك: من الرندر إلى الواقع — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:15</span>
-          <span class="c3d-reel-title" data-ar="فيلا كلاسيك: من الرندر إلى الواقع" data-en="Classic Villa: Render to Reality">فيلا كلاسيك: من الرندر إلى الواقع</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/ak1gbgl8yfudf6bb2oib" data-v="v1797705168" data-title-ar="شقة نيو كلاسيك فاخرة" data-title-en="Luxury New Classic Apartment" aria-label="تشغيل الفيديو: شقة نيو كلاسيك فاخرة">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705168/creative3design/reels/ak1gbgl8yfudf6bb2oib.jpg" alt="شقة نيو كلاسيك فاخرة — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:15</span>
-          <span class="c3d-reel-title" data-ar="شقة نيو كلاسيك فاخرة" data-en="Luxury New Classic Apartment">شقة نيو كلاسيك فاخرة</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/mtupji0ezyltq1kcsexf" data-v="v1797705180" data-title-ar="دوبلكس: 4 لقطات لتصميم واحد" data-title-en="One Duplex, Four Views" aria-label="تشغيل الفيديو: دوبلكس: 4 لقطات لتصميم واحد">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705180/creative3design/reels/mtupji0ezyltq1kcsexf.jpg" alt="دوبلكس: 4 لقطات لتصميم واحد — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:17</span>
-          <span class="c3d-reel-title" data-ar="دوبلكس: 4 لقطات لتصميم واحد" data-en="One Duplex, Four Views">دوبلكس: 4 لقطات لتصميم واحد</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/moq9uwzdejfrgyrtixft" data-v="v1797705181" data-title-ar="قاعة طعام بلمسات ذهبية" data-title-en="A Dining Hall Designed in Gold" aria-label="تشغيل الفيديو: قاعة طعام بلمسات ذهبية">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705181/creative3design/reels/moq9uwzdejfrgyrtixft.jpg" alt="قاعة طعام بلمسات ذهبية — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:15</span>
-          <span class="c3d-reel-title" data-ar="قاعة طعام بلمسات ذهبية" data-en="A Dining Hall Designed in Gold">قاعة طعام بلمسات ذهبية</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/g2hrpbo8a8hzce5p1cmv" data-v="v1797705180" data-title-ar="مبنى تجاري إداري — الشيخ زايد" data-title-en="Commercial Landmark, Sheikh Zayed" aria-label="تشغيل الفيديو: مبنى تجاري إداري — الشيخ زايد">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705180/creative3design/reels/g2hrpbo8a8hzce5p1cmv.jpg" alt="مبنى تجاري إداري — الشيخ زايد — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:18</span>
-          <span class="c3d-reel-title" data-ar="مبنى تجاري إداري — الشيخ زايد" data-en="Commercial Landmark, Sheikh Zayed">مبنى تجاري إداري — الشيخ زايد</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/v96obuq7eeignqpvpm3x" data-v="v1797705182" data-title-ar="كافيه بحديقة داخلية" data-title-en="A Cafe with a Garden Inside" aria-label="تشغيل الفيديو: كافيه بحديقة داخلية">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705182/creative3design/reels/v96obuq7eeignqpvpm3x.jpg" alt="كافيه بحديقة داخلية — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:33</span>
-          <span class="c3d-reel-title" data-ar="كافيه بحديقة داخلية" data-en="A Cafe with a Garden Inside">كافيه بحديقة داخلية</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/o0j1wod7ky54362wmpep" data-v="v1797705181" data-title-ar="كافيه في جدة بتصميم C3D" data-title-en="A Cafe in Jeddah, Designed by C3D" aria-label="تشغيل الفيديو: كافيه في جدة بتصميم C3D">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705181/creative3design/reels/o0j1wod7ky54362wmpep.jpg" alt="كافيه في جدة بتصميم C3D — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:35</span>
-          <span class="c3d-reel-title" data-ar="كافيه في جدة بتصميم C3D" data-en="A Cafe in Jeddah, Designed by C3D">كافيه في جدة بتصميم C3D</span>
-        </button>
-        <button type="button" class="c3d-reel-card" data-pid="creative3design/reels/lagtsibqd1ddcpjbzfcn" data-v="v1797705184" data-title-ar="الفخامة في التفاصيل" data-title-en="Luxury Is in the Details" aria-label="تشغيل الفيديو: الفخامة في التفاصيل">
-          <img src="https://res.cloudinary.com/dwh2y3lvz/video/upload/so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/v1797705184/creative3design/reels/lagtsibqd1ddcpjbzfcn.jpg" alt="الفخامة في التفاصيل — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>
-          <span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="c3d-reel-dur">0:19</span>
-          <span class="c3d-reel-title" data-ar="الفخامة في التفاصيل" data-en="Luxury Is in the Details">الفخامة في التفاصيل</span>
-        </button>
-      </div>
+      <div class="c3d-reels-track" id="c3dReelsTrack"></div>
       <button type="button" class="c3d-reels-nav c3d-prev" aria-label="السابق">&#8250;</button>
       <button type="button" class="c3d-reels-nav c3d-next" aria-label="التالي">&#8249;</button>
     </div>
-    <p class="c3d-reels-hint" data-ar="اسحب لمشاهدة المزيد ←" data-en="Swipe to see more →">اسحب لمشاهدة المزيد ←</p>
+    <div class="c3d-reels-meta"><span class="c3d-reels-hint"><i class="c3d-sw c3d-sw2" aria-hidden="true">&#8249;</i><span id="c3dReelsHint">اسحب لمشاهدة المزيد</span><i class="c3d-sw" aria-hidden="true">&#8250;</i></span><span class="c3d-reels-count" id="c3dReelsCount"></span></div>
+    <div class="c3d-reels-bar" aria-hidden="true"><i id="c3dReelsBar"></i></div>
     <div class="section-cta lazy-reveal" style="margin-top:1.6rem;">
       <a href="#callback" data-callback="1" class="btn-gold" data-ar="أعجبك تصميم؟ اتصل بنا" data-en="Like a design? Call us">أعجبك تصميم؟ اتصل بنا</a>
     </div>
@@ -1471,19 +1446,97 @@ body.loading { overflow: hidden; }
 </section>
 <script>
 (function(){
-  var CLOUD='https://res.cloudinary.com/dwh2y3lvz/video/upload/';
+  var CLOUD='https://res.cloudinary.com/dwh2y3lvz/video/upload/', DIR='creative3design/reels/';
+  /* sorted by Instagram views (snapshot 2026-12-19): [id, version, duration, title-ar, title-en, poster-second] */
+  var R=[
+  ['teywy8huviaa1tmlevti',1797707775,'0:46','غرفة نوم مودرن دافئة','A Warm, Minimal Bedroom'],
+  ['cqy2hesjihy261gq9n41',1797707775,'0:51','فخامة مودرن بلمسة فنية','Modern Luxury, Art Meets Comfort'],
+  ['btffihaxugnidsf6ncyl',1797707774,'0:19','أناقة مودرن: بساطة وخامات وضوء','Modern Elegance: Texture and Light'],
+  ['pne9asfu1mxfspg50voz',1797707775,'0:20','ريسبشن كلاسيك بتفاصيل فنية','Where Elegance Meets Artistry'],
+  ['cdaklntfceoacz7ff9mt',1797707774,'0:07','تصميم ليفينج مودرن','Living Room Design'],
+  ['ipkt9tfwm81qosdtho4a',1797707774,'0:14','من الفكرة إلى الواقع','From Vision to Reality',7],
+  ['szhqqoeuwhmxv9q0iqoj',1797707778,'0:23','فيلا كلاسيك بأناقة خالدة','Timeless Elegance in Every Detail'],
+  ['j3khpbxskzqsxrymi3ui',1797707778,'0:13','سحر التفاصيل والإضاءة','Magic in Every Detail'],
+  ['lducahu6rolcuqjig378',1797707778,'0:35','حمّام رخام فاخر','A Timeless Marble Bathroom'],
+  ['arbldr85bsdnrk08leqc',1797707779,'0:18','غرفة طعام بأناقة مقصودة','Dining Room: Elegance with Intention'],
+  ['hvycwzunekbd9hql3jln',1797707779,'0:14','خامات وتشطيب وإضاءة','Materials, Finishing and Light'],
+  ['dnixdvnxbpkre932g2st',1797707799,'0:23','تصميم جديد: ماستر مودرن','New Design: A Modern Master Suite'],
+  ['ak1gbgl8yfudf6bb2oib',1797705168,'0:15','شقة نيو كلاسيك فاخرة','Luxury New Classic Apartment'],
+  ['moq9uwzdejfrgyrtixft',1797705181,'0:15','قاعة طعام بلمسات ذهبية','A Dining Hall Designed in Gold'],
+  ['mynqn13w7mjnpx3xunt1',1797705180,'0:15','فيلا كلاسيك: من الرندر إلى الواقع','Classic Villa: Render to Reality'],
+  ['mtupji0ezyltq1kcsexf',1797705180,'0:17','دوبلكس: 4 لقطات لتصميم واحد','One Duplex, Four Views'],
+  ['lagtsibqd1ddcpjbzfcn',1797705184,'0:19','الفخامة في التفاصيل','Luxury Is in the Details'],
+  ['g2hrpbo8a8hzce5p1cmv',1797705180,'0:18','مبنى تجاري إداري — الشيخ زايد','Commercial Landmark, Sheikh Zayed'],
+  ['o0j1wod7ky54362wmpep',1797705181,'0:35','كافيه في جدة بتصميم C3D','A Cafe in Jeddah, Designed by C3D'],
+  ['v96obuq7eeignqpvpm3x',1797705182,'0:33','كافيه بحديقة داخلية','A Cafe with a Garden Inside']
+  ];
   var track=document.getElementById('c3dReelsTrack'); if(!track) return;
-  var wrap=track.parentNode, modal=null, video, bar, titleEl, countEl, waEl, muteBtn, idx=0, isOpen=false;
+  var sec=document.getElementById('reels'), wrap=track.parentNode, hintEl=document.getElementById('c3dReelsHint'), countEl=document.getElementById('c3dReelsCount'), barEl=document.getElementById('c3dReelsBar');
+  var modal=null, video, bar, titleEl, pcountEl, waEl, muteBtn, idx=0, isOpen=false;
+  var activeEl=null, pv=null, pvT=null, secIn=false, nudged=false, hoverCard=null, cio=null;
+  var mm=window.matchMedia?window.matchMedia.bind(window):function(){return {matches:false};};
+  var touch=mm('(hover:none)').matches, conn=navigator.connection||{};
+  var lite=mm('(prefers-reduced-motion:reduce)').matches||!!conn.saveData||/2g/.test(conn.effectiveType||'');
   function list(){ return track.querySelectorAll('.c3d-reel-card'); }
   function isEn(){ return (document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0; }
+  function isRtl(){ return getComputedStyle(track).direction==='rtl'; }
   function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function ev(name,title){ try{ if(window.gtag) gtag('event',name,{reel_title:title}); }catch(e){} }
-  function posterUrl(v,pid){ return CLOUD+'so_3,c_fill,ar_9:16,w_360,q_auto,f_auto/'+v+'/'+pid+'.jpg'; }
-  function cardHtml(r){
-    return '<button type="button" class="c3d-reel-card" data-pid="'+esc(r.pid)+'" data-v="'+esc(r.v)+'" data-title-ar="'+esc(r.ar)+'" data-title-en="'+esc(r.en||r.ar)+'" aria-label="تشغيل الفيديو: '+esc(r.ar)+'">'
-      +'<img src="'+posterUrl(r.v,r.pid)+'" alt="'+esc(r.ar)+' — Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>'
+  function posterUrl(v,pid,so,w){ return CLOUD+'so_'+(so||3)+',c_fill,ar_9:16,w_'+(w||360)+',q_auto,f_auto/'+v+'/'+pid+'.jpg'; }
+  function cardHtml(r,top){
+    return '<button type="button" class="c3d-reel-card" data-pid="'+esc(r.pid)+'" data-v="'+esc(r.v)+'" data-so="'+(r.so||3)+'" data-title-ar="'+esc(r.ar)+'" data-title-en="'+esc(r.en||r.ar)+'" aria-label="تشغيل الفيديو: '+esc(r.ar)+'">'
+      +'<img src="'+posterUrl(r.v,r.pid,r.so)+'" alt="'+esc(r.ar)+' — فيديو من مشاريع Creative3Design" loading="lazy" decoding="async" width="360" height="640"/>'
+      +(top?'<span class="c3d-reel-top" data-ar="الأكثر مشاهدة" data-en="Most viewed">الأكثر مشاهدة</span>':'')
       +'<span class="c3d-reel-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>'
-      +'<span class="c3d-reel-title">'+esc(r.ar)+'</span></button>';
+      +(r.d?'<span class="c3d-reel-dur">'+esc(r.d)+'</span>':'')
+      +'<span class="c3d-reel-title" data-ar="'+esc(r.ar)+'" data-en="'+esc(r.en||r.ar)+'">'+esc(r.ar)+'</span></button>';
+  }
+  function refresh(){
+    var items=list(), n=items.length;
+    if(hintEl){ var a='اسحب لمشاهدة '+n+' ريل', e='Swipe to explore '+n+' reels'; hintEl.setAttribute('data-ar',a); hintEl.setAttribute('data-en',e); hintEl.textContent=isEn()?e:a; }
+    if(cio){ cio.disconnect(); [].forEach.call(items,function(b){ cio.observe(b); }); }
+    if(countEl&&!activeEl) countEl.textContent='1 / '+n;
+  }
+  function stopPv(){ clearTimeout(pvT); if(pv){ try{ pv.pause(); }catch(e){} if(pv.parentNode) pv.parentNode.removeChild(pv); pv=null; } }
+  function startPv(card){
+    stopPv(); if(lite||isOpen||!secIn||!card) return;
+    pvT=setTimeout(function(){
+      var v=document.createElement('video'); v.className='c3d-reel-pv'; v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true;
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.preload='auto';
+      v.addEventListener('playing',function(){ v.classList.add('c3d-on'); });
+      v.src=CLOUD+'so_0,du_5,w_270,q_auto:low,ac_none,f_auto/'+card.getAttribute('data-v')+'/'+card.getAttribute('data-pid')+'.mp4';
+      card.insertBefore(v,card.children[1]||null); pv=v;
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    },500);
+  }
+  function setActive(el){
+    if(el===activeEl) return;
+    if(activeEl) activeEl.classList.remove('is-active');
+    activeEl=el; el.classList.add('is-active');
+    var items=[].slice.call(list()); if(countEl) countEl.textContent=(items.indexOf(el)+1)+' / '+items.length;
+    if(touch) startPv(el);
+  }
+  track.innerHTML=R.map(function(r,i){ return cardHtml({pid:DIR+r[0],v:'v'+r[1],d:r[2],ar:r[3],en:r[4],so:r[5]},i<3); }).join('');
+  if('IntersectionObserver' in window){
+    cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) setActive(e.target); }); },{root:track,rootMargin:'0px -49% 0px -49%',threshold:0});
+    new IntersectionObserver(function(es){
+      var e=es[es.length-1]; secIn=e.isIntersecting;
+      if(!secIn){ stopPv(); return; }
+      if(!nudged&&!lite&&e.intersectionRatio>=0.35){ nudged=true; track.style.setProperty('--c3d-n',(isRtl()?46:-46)+'px'); track.classList.add('c3d-nudge'); }
+      if(touch&&activeEl&&!pv) startPv(activeEl);
+    },{threshold:[0,0.35]}).observe(wrap);
+  } else { track.classList.add('c3d-all'); }
+  track.addEventListener('animationend',function(e){ if(e.target===track) track.classList.remove('c3d-nudge'); });
+  refresh();
+  var ticking=false;
+  track.addEventListener('scroll',function(){
+    if(sec) sec.classList.add('c3d-swiped');
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false; var max=track.scrollWidth-track.clientWidth; var p=max>0?Math.min(1,Math.abs(track.scrollLeft)/max):0; if(barEl){ barEl.style.transformOrigin=isRtl()?'right center':'left center'; barEl.style.transform='scaleX('+(0.08+0.92*p)+')'; } });
+  },{passive:true});
+  if(!touch){
+    track.addEventListener('mouseover',function(e){ var c=e.target.closest?e.target.closest('.c3d-reel-card'):null; if(c&&c!==hoverCard){ hoverCard=c; startPv(c); } });
+    track.addEventListener('mouseleave',function(){ hoverCard=null; stopPv(); });
   }
   /* reels added later from the admin panel: any video_library row whose video_url is a Cloudinary video */
   window.c3dReelsAdd=function(rows){
@@ -1493,9 +1546,9 @@ body.loading { overflow: hidden; }
       (rows||[]).forEach(function(row){
         var m=String(row.video_url||'').match(/res\.cloudinary\.com\/dwh2y3lvz\/video\/upload\/(?:[^\/]+\/)*?(v\d+)\/(.+?)\.(?:mp4|mov|webm|m4v)(?:[?#].*)?$/i);
         if(!m||have[m[2]]) return; have[m[2]]=1;
-        html+=cardHtml({v:m[1],pid:m[2],ar:row.title_ar||'مشروع',en:row.title_en});
+        html+=cardHtml({v:m[1],pid:m[2],ar:row.title_ar||'مشروع',en:row.title_en},false);
       });
-      if(html) track.insertAdjacentHTML('afterbegin',html);
+      if(html){ track.insertAdjacentHTML('afterbegin',html); refresh(); }
     }catch(e){}
   };
   function build(){
@@ -1512,10 +1565,10 @@ body.loading { overflow: hidden; }
       +'<a class="c3d-rp-call" href="tel:+201019053288"></a>'
       +'</div></div></div>';
     document.body.appendChild(modal);
-    video=modal.querySelector('video'); bar=modal.querySelector('.c3d-rp-bar i'); titleEl=modal.querySelector('.c3d-rp-title');
-    countEl=modal.querySelector('.c3d-rp-count'); waEl=modal.querySelector('.c3d-rp-wa'); muteBtn=modal.querySelector('.c3d-rp-mute');
+    video=modal.querySelector('.c3d-rp-stage > video'); bar=modal.querySelector('.c3d-rp-bar i'); titleEl=modal.querySelector('.c3d-rp-title');
+    pcountEl=modal.querySelector('.c3d-rp-count'); waEl=modal.querySelector('.c3d-rp-wa'); muteBtn=modal.querySelector('.c3d-rp-mute');
     video.addEventListener('timeupdate',function(){ if(video.duration) bar.style.width=(video.currentTime/video.duration*100)+'%'; });
-    video.addEventListener('ended',function(){ ev('reel_complete',titleEl.textContent); go(1,true); });
+    video.addEventListener('ended',function(){ ev('reel_complete',titleEl.textContent); go(1); });
     video.addEventListener('click',function(){ if(video.paused) video.play(); else video.pause(); });
     modal.querySelector('.c3d-rp-close').addEventListener('click',function(){ close(); });
     modal.querySelector('.c3d-rp-prev').addEventListener('click',function(){ go(-1); });
@@ -1531,19 +1584,19 @@ body.loading { overflow: hidden; }
     var items=list(); if(!items.length) return;
     idx=(i+items.length)%items.length; var b=items[idx], en=isEn();
     var t=b.getAttribute(en?'data-title-en':'data-title-ar')||b.getAttribute('data-title-ar');
-    titleEl.textContent=t; countEl.textContent=(idx+1)+' / '+items.length; bar.style.width='0';
+    titleEl.textContent=t; pcountEl.textContent=(idx+1)+' / '+items.length; bar.style.width='0';
     waEl.textContent=en?'I want a design like this':'أريد تصميماً مثل هذا';
     modal.querySelector('.c3d-rp-call').textContent=en?'Call us':'اتصل بنا';
     waEl.href='https://wa.me/201019053288?text='+encodeURIComponent('مرحباً 👋 شاهدت فيديو «'+b.getAttribute('data-title-ar')+'» على موقعكم وأريد تصميماً مثله 📍 الصفحة الرئيسية - قسم الريلز');
-    video.poster=posterUrl(b.getAttribute('data-v'),b.getAttribute('data-pid')).replace('w_360','w_720');
+    video.poster=posterUrl(b.getAttribute('data-v'),b.getAttribute('data-pid'),b.getAttribute('data-so'),720);
     video.src=CLOUD+'f_auto,q_auto,w_720/'+b.getAttribute('data-v')+'/'+b.getAttribute('data-pid')+'.mp4';
     var p=video.play(); if(p&&p.catch) p.catch(function(){ video.muted=true; muteBtn.innerHTML='&#128263;'; video.play().catch(function(){}); });
     ev('reel_play',t);
   }
-  function go(d,auto){ if(!isOpen) return; show(idx+d); }
+  function go(d){ if(!isOpen) return; show(idx+d); }
   function open(i){
     if(!modal) build();
-    isOpen=true; modal.classList.add('c3d-open'); document.documentElement.style.overflow='hidden';
+    stopPv(); isOpen=true; modal.classList.add('c3d-open'); document.documentElement.style.overflow='hidden';
     try{ history.pushState({c3dReel:1},''); }catch(e){}
     show(i);
   }
@@ -1552,6 +1605,7 @@ body.loading { overflow: hidden; }
     try{ video.pause(); video.removeAttribute('src'); video.load(); }catch(e){}
     modal.classList.remove('c3d-open'); document.documentElement.style.overflow='';
     if(!fromPop){ try{ if(history.state&&history.state.c3dReel) history.back(); }catch(e){} }
+    if(touch&&activeEl) startPv(activeEl);
   }
   window.addEventListener('popstate',function(){ if(isOpen) close(true); });
   document.addEventListener('keydown',function(e){ if(!isOpen) return; if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') go(1); else if(e.key==='ArrowRight') go(-1); });
@@ -1559,7 +1613,7 @@ body.loading { overflow: hidden; }
     var b=e.target.closest?e.target.closest('.c3d-reel-card'):null; if(!b) return;
     var items=[].slice.call(list()); open(items.indexOf(b));
   });
-  function step(dir){ var c=track.querySelector('.c3d-reel-card'); var w=c?(c.offsetWidth+14)*2:400; var rtl=getComputedStyle(track).direction==='rtl'; track.scrollBy({left:(rtl?-1:1)*dir*w,behavior:'smooth'}); }
+  function step(dir){ var c=track.querySelector('.c3d-reel-card'); var w=c?(c.offsetWidth+14)*2:400; track.scrollBy({left:(isRtl()?-1:1)*dir*w,behavior:'smooth'}); }
   wrap.querySelector('.c3d-next').addEventListener('click',function(){ step(1); });
   wrap.querySelector('.c3d-prev').addEventListener('click',function(){ step(-1); });
 })();
