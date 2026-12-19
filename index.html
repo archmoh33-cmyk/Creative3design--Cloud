@@ -1407,6 +1407,8 @@ body.loading { overflow: hidden; }
 }
 .c3d-rp{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center}
 .c3d-rp.c3d-open{display:flex}
+.c3d-rp-on .float-group{z-index:2147483600}
+@media (max-width:900px){.c3d-rp-on .c3d-rp-info{padding-left:92px}.c3d-rp-cta a.c3d-rp-call{display:none}}
 .c3d-rp-stage{position:relative;height:100%;max-height:100dvh;aspect-ratio:9/16;max-width:100vw;background:#000;overflow:hidden}
 @media (min-width:901px){.c3d-rp-stage{height:94vh;border-radius:16px;border:1px solid rgba(184,151,106,.35)}}
 .c3d-rp video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
@@ -1472,7 +1474,7 @@ body.loading { overflow: hidden; }
   ];
   var track=document.getElementById('c3dReelsTrack'); if(!track) return;
   var sec=document.getElementById('reels'), wrap=track.parentNode, hintEl=document.getElementById('c3dReelsHint'), countEl=document.getElementById('c3dReelsCount'), barEl=document.getElementById('c3dReelsBar');
-  var modal=null, video, bar, titleEl, pcountEl, waEl, muteBtn, idx=0, isOpen=false;
+  var modal=null, video, bar, titleEl, pcountEl, waEl, muteBtn, idx=0, isOpen=false, wantMuted=false;
   var activeEl=null, pv=null, pvT=null, secIn=false, nudged=false, hoverCard=null, cio=null;
   var mm=window.matchMedia?window.matchMedia.bind(window):function(){return {matches:false};};
   var touch=mm('(hover:none)').matches, conn=navigator.connection||{};
@@ -1573,7 +1575,7 @@ body.loading { overflow: hidden; }
     modal.querySelector('.c3d-rp-close').addEventListener('click',function(){ close(); });
     modal.querySelector('.c3d-rp-prev').addEventListener('click',function(){ go(-1); });
     modal.querySelector('.c3d-rp-next').addEventListener('click',function(){ go(1); });
-    muteBtn.addEventListener('click',function(){ video.muted=!video.muted; muteBtn.innerHTML=video.muted?'&#128263;':'&#128266;'; });
+    muteBtn.addEventListener('click',function(){ video.muted=!video.muted; wantMuted=video.muted; muteBtn.innerHTML=video.muted?'&#128263;':'&#128266;'; });
     modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
     waEl.addEventListener('click',function(){ ev('reel_cta_whatsapp',titleEl.textContent); });
     var y0=null;
@@ -1590,20 +1592,21 @@ body.loading { overflow: hidden; }
     waEl.href='https://wa.me/201019053288?text='+encodeURIComponent('مرحباً 👋 شاهدت فيديو «'+b.getAttribute('data-title-ar')+'» على موقعكم وأريد تصميماً مثله 📍 الصفحة الرئيسية - قسم الريلز');
     video.poster=posterUrl(b.getAttribute('data-v'),b.getAttribute('data-pid'),b.getAttribute('data-so'),720);
     video.src=CLOUD+'f_auto,q_auto,w_720/'+b.getAttribute('data-v')+'/'+b.getAttribute('data-pid')+'.mp4';
-    var p=video.play(); if(p&&p.catch) p.catch(function(){ video.muted=true; muteBtn.innerHTML='&#128263;'; video.play().catch(function(){}); });
+    video.muted=wantMuted; muteBtn.innerHTML=wantMuted?'&#128263;':'&#128266;';
+    var p=video.play(); if(p&&p.catch) p.catch(function(err){ if(!err||err.name!=='NotAllowedError') return; video.muted=true; muteBtn.innerHTML='&#128263;'; video.play().catch(function(){}); });
     ev('reel_play',t);
   }
   function go(d){ if(!isOpen) return; show(idx+d); }
   function open(i){
     if(!modal) build();
-    stopPv(); isOpen=true; modal.classList.add('c3d-open'); document.documentElement.style.overflow='hidden';
+    stopPv(); isOpen=true; modal.classList.add('c3d-open'); document.documentElement.classList.add('c3d-rp-on'); document.documentElement.style.overflow='hidden';
     try{ history.pushState({c3dReel:1},''); }catch(e){}
     show(i);
   }
   function close(fromPop){
     if(!isOpen) return; isOpen=false;
     try{ video.pause(); video.removeAttribute('src'); video.load(); }catch(e){}
-    modal.classList.remove('c3d-open'); document.documentElement.style.overflow='';
+    modal.classList.remove('c3d-open'); document.documentElement.classList.remove('c3d-rp-on'); document.documentElement.style.overflow='';
     if(!fromPop){ try{ if(history.state&&history.state.c3dReel) history.back(); }catch(e){} }
     if(touch&&activeEl) startPv(activeEl);
   }
