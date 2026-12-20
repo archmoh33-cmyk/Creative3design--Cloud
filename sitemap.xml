@@ -38,7 +38,7 @@
 
   <url>
     <loc>https://creativedesignegypt.com/portfolio</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -161,7 +161,7 @@
   <!-- ===== Day 8 SEO Article (Added 2026-05-24) ===== -->
   <url>
     <loc>https://creativedesignegypt.com/blog/saar-tashtib-villa-2026</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -476,7 +476,7 @@
   </url>
   <url>
     <loc>https://creativedesignegypt.com/tasmeem-flal</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -527,5 +527,27 @@
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://creativedesignegypt.com/tashtib-villa-sodic-east-shorouk</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/sodic-east-villa/sodic-east-villa-04-reception-after.webp</image:loc>
+      <image:title>ريسبشن فيلا سوديك إيست بعد التشطيب — Creative3Design</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/sodic-east-villa/sodic-east-villa-06-marble-stairs-after.webp</image:loc>
+      <image:title>درج رخام إمبرادور ودرابزين زجاج — فيلا سوديك إيست</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/sodic-east-villa/sodic-east-villa-02-stairs-after.webp</image:loc>
+      <image:title>سلم فيلا سوديك إيست بعد التشطيب</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/sodic-east-villa/sodic-east-villa-11-stairs-top-view.webp</image:loc>
+      <image:title>السلم من أعلى — رخام إمبرادور وبورسلين</image:title>
+    </image:image>
   </url>
 </urlset>
