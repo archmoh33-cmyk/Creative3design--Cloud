@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://creativedesignegypt.com/tasmeem-dakhili-sheikh-zayed</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://creativedesignegypt.com/tashtib-sheikh-zayed</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -548,6 +548,28 @@
     <image:image>
       <image:loc>https://creativedesignegypt.com/images/projects/sodic-east-villa/sodic-east-villa-11-stairs-top-view.webp</image:loc>
       <image:title>السلم من أعلى — رخام إمبرادور وبورسلين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://creativedesignegypt.com/tashtib-roof-beverly-hills-sheikh-zayed</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/beverly-hills-roof/beverly-hills-roof-07-stone-green-wall-after.webp</image:loc>
+      <image:title>حائط حجر طبيعي وحوائط خضراء — روف بيفرلي هيلز بعد التشطيب — Creative3Design</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/beverly-hills-roof/beverly-hills-roof-08-pergola-walkway-after.webp</image:loc>
+      <image:title>ممر البرجولة الخشب — روف بيفرلي هيلز الشيخ زايد</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/beverly-hills-roof/beverly-hills-roof-11-mural-seating-after.webp</image:loc>
+      <image:title>جلسة بجدارية مضيئة — روف بيفرلي هيلز</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creativedesignegypt.com/images/projects/beverly-hills-roof/beverly-hills-roof-09-green-wall-after.webp</image:loc>
+      <image:title>الحائط الأخضر — روف بيفرلي هيلز بعد التشطيب</image:title>
     </image:image>
   </url>
 </urlset>
